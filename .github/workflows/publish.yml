@@ -34,6 +34,7 @@ jobs:
         uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version: latest
+          no-cache: true
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -42,8 +43,8 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "release" ]; then
             VERSION="${GITHUB_REF_NAME#v}"
-          elif [ -n "${{ inputs.version }}" ]; then
-            VERSION="${{ inputs.version }}"
+          elif [ -n "${INPUTS_VERSION}" ]; then
+            VERSION="${INPUTS_VERSION}"
           else
             VERSION=$(node -p "require('./package.json').version")
           fi
@@ -54,6 +55,8 @@ jobs:
             pkg.version = process.argv[1];
             fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
           " "$VERSION"
+        env:
+          INPUTS_VERSION: ${{ inputs.version }}
 
       - name: Configure registry auth
         run: |
@@ -92,6 +95,7 @@ jobs:
         uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version: latest
+          no-cache: true
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -100,8 +104,8 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "release" ]; then
             VERSION="${GITHUB_REF_NAME#v}"
-          elif [ -n "${{ inputs.version }}" ]; then
-            VERSION="${{ inputs.version }}"
+          elif [ -n "${INPUTS_VERSION}" ]; then
+            VERSION="${INPUTS_VERSION}"
           else
             VERSION=$(node -p "require('./package.json').version")
           fi
@@ -112,6 +116,8 @@ jobs:
             pkg.version = process.argv[1];
             fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
           " "$VERSION"
+        env:
+          INPUTS_VERSION: ${{ inputs.version }}
 
       - name: Configure for npm registry
         run: |
